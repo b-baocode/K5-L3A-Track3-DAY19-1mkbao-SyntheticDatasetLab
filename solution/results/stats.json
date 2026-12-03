@@ -1,0 +1,60 @@
+{
+ "input": "data/rollouts.jsonl",
+ "models": [
+  "qwen2.5:3b"
+ ],
+ "rollouts": 200,
+ "api_ok": 200,
+ "api_error": 0,
+ "tasks": 50,
+ "pass": 108,
+ "pass_rate_over_rollouts": 0.54,
+ "kept_after_dedupe": 108,
+ "duplicates_removed": 0,
+ "dpo_pairs": 32,
+ "ambiguous_tasks_excluded": 11,
+ "ambiguous_rollouts_excluded": 44,
+ "pass_rate_over_valid_rollouts": 0.6923,
+ "tasks_mixed": 25,
+ "tasks_all_pass": 13,
+ "tasks_no_pass": 1,
+ "fail_reasons": {
+  "task_ambiguous": 44,
+  "wrong_answer": 38,
+  "answer_not_integer": 5,
+  "multiple_answers": 3,
+  "no_answer_line": 2
+ },
+ "by_level": {
+  "3": {
+   "pass": 108,
+   "n": 200
+  }
+ },
+ "by_template": {
+  "age": {
+   "pass": 18,
+   "n": 24
+  },
+  "boxes": {
+   "pass": 13,
+   "n": 28
+  },
+  "saving": {
+   "pass": 41,
+   "n": 52
+  },
+  "shopping": {
+   "pass": 20,
+   "n": 28
+  },
+  "travel": {
+   "pass": 0,
+   "n": 44
+  },
+  "work": {
+   "pass": 16,
+   "n": 24
+  }
+ }
+}

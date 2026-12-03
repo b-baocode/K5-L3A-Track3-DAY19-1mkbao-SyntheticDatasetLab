@@ -1,0 +1,12 @@
+200 call cần chạy (0 đã có)
+  20/200  ok=20 err=0
+  40/200  ok=40 err=0
+  60/200  ok=60 err=0
+  80/200  ok=80 err=0
+  100/200  ok=100 err=0
+  120/200  ok=120 err=0
+  140/200  ok=140 err=0
+  160/200  ok=160 err=0
+  180/200  ok=180 err=0
+  200/200  ok=200 err=0
+xong: ok=200 err=0 -> data\rollouts.jsonl
