@@ -29,7 +29,7 @@ DISTRACTORS = [
 # v2: sửa 2 lỗi phát hiện khi đọc output (xem README):
 #   - travel level 3: câu quay lại viết rõ là đi 2 lần quãng đó (v1 mơ hồ, 28/44 lượt chỉ cộng 1 lần)
 #   - câu gây nhiễu "mở cửa từ {a} giờ sáng" với a tới 30 -> giờ 6..10
-# v2 gọi rng y hệt v1, nên cùng seed cho cùng số liệu và cùng đáp án; chỉ câu chữ khác.
+# v2 gọi rng y hệt v1; cùng seed cho cùng đáp án ở 8964/9000 tổ hợp (seed 0-2999 x level 1-3).
 TASK_VERSION = 2
 _version = TASK_VERSION
 

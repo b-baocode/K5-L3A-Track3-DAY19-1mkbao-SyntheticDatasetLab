@@ -51,7 +51,7 @@ Cả hai phần:
   - Giữ 312 mẫu SFT và 76 cặp DPO. Loại 168 mẫu, mỗi mẫu kèm lý do.
   - PASS theo level: L1 91%, L2 74%, L3 62%.
 - **Kiểm tay (tự chấm mù 30 mẫu):** đáp án code khớp với tôi 30/30, verifier khớp 30/30.
-- **GPU:** cập nhật driver NVIDIA từ 546.18 lên 621.47 để Ollama chạy được GPU; mỗi lượt nhanh hơn khoảng 5 lần so với CPU.
+- **GPU:** cập nhật driver NVIDIA từ 546.18 lên 621.47 để Ollama chạy được GPU; tốc độ sinh 22.3 token/s so với 9.8 token/s trên CPU (cùng một câu hỏi thử).
 - **AI coding assistant:** dùng Claude Code để viết code, chạy pipeline và đọc thêm 20 mẫu. Đã ghi trong README.
 
 ### Bằng chứng

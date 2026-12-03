@@ -5,9 +5,9 @@ Mọi số dưới đây được tính từ các file trong repo, chạy lại 
 ## Task
 Bài toán lời văn tiếng Việt kiểu GSM8K, **sinh bằng code theo seed** ([env/tasks.py](env/tasks.py)): 6 dạng (mua sắm có giảm giá, đóng hộp làm tròn lên, tiết kiệm theo tuần, tuổi, quãng đường nhiều chặng, năng suất) × 3 mức khó. Mức 2 thêm bước tính, mức 3 thêm một câu gây nhiễu. Đáp án tính bằng code. Nếu đáp án trùng một số có sẵn trong đề (model có thể chép số từ đề mà vẫn PASS), task được sinh lại.
 
-Environment ([env/env.py](env/env.py)) có 4 phần: `reset(seed, level)` → prompt, action là một câu trả lời văn bản, `step(output)`, `verify`. Lời giải tham chiếu sinh từ code PASS **5000/5000** task, có trong [tests/test_env.py](tests/test_env.py).
+Environment ([env/env.py](env/env.py)) có 4 phần: `reset(seed, level)` → prompt, action là một câu trả lời văn bản, `step(output)`, `verify`. Lời giải tham chiếu sinh từ code PASS **5000/5000** task (seed 0–4999, cả v1 lẫn v2). [tests/test_env.py](tests/test_env.py) kiểm tự động 2000 task.
 
-Task có **phiên bản**: v1 dùng cho run chính đầu tiên, v2 sửa 2 lỗi đề (xem bên dưới). Mỗi record ghi `task_version`, nên dữ liệu cũ vẫn được dựng lại và chấm lại đúng. v2 gọi bộ sinh số ngẫu nhiên y hệt v1, nên cùng seed cho cùng đáp án; chỉ câu chữ khác.
+Task có **phiên bản**: v1 dùng cho run chính đầu tiên, v2 sửa 2 lỗi đề (xem bên dưới). Mỗi record ghi `task_version`, nên dữ liệu cũ vẫn được dựng lại và chấm lại đúng. v2 gọi bộ sinh số ngẫu nhiên y hệt v1, nên cùng seed gần như luôn cho cùng dạng bài và cùng đáp án: 8964/9000 tổ hợp (seed 0–2999 × level 1–3). 36 tổ hợp khác là do câu nhiễu mới làm đổi bước "đáp án không được trùng số trong đề".
 
 ## Verifier ([env/verifier.py](env/verifier.py))
 Hợp đồng định dạng: dòng cuối không rỗng phải là `ANSWER: <số nguyên>`, được phép kèm đúng đơn vị của task. Verifier chấp nhận `**…**`, `\boxed{}`, dấu chấm cuối câu, và dấu phân cách nghìn kiểu `12.250`.
