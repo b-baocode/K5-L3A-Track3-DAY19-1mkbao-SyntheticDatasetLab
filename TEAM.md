@@ -53,7 +53,7 @@ Cả hai phần:
 
 ### Bằng chứng
 
-- **Code:** [solution/](solution/). ⟨Mã commit: điền sau khi commit⟩
+- **Code:** [solution/](solution/). Commit `fbc1842` trên branch `lab19-solution`.
 - **Dữ liệu:**
   - Raw: [solution/data/rollouts.jsonl](solution/data/rollouts.jsonl) (200 lượt).
   - Đã lọc: [sft.jsonl](solution/data/sft.jsonl) (108), [dpo_pairs.jsonl](solution/data/dpo_pairs.jsonl) (32), [rejected.jsonl](solution/data/rejected.jsonl) (92).
