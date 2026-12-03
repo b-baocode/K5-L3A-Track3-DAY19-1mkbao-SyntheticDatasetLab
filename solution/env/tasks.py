@@ -25,8 +25,20 @@ DISTRACTORS = [
 ]
 
 
+# Phiên bản task. v1: bản dùng cho run chính đầu tiên (data/rollouts.jsonl), giữ nguyên để chấm lại được.
+# v2: sửa 2 lỗi phát hiện khi đọc output (xem README):
+#   - travel level 3: câu quay lại viết rõ là đi 2 lần quãng đó (v1 mơ hồ, 28/44 lượt chỉ cộng 1 lần)
+#   - câu gây nhiễu "mở cửa từ {a} giờ sáng" với a tới 30 -> giờ 6..10
+# v2 gọi rng y hệt v1, nên cùng seed cho cùng số liệu và cùng đáp án; chỉ câu chữ khác.
+TASK_VERSION = 2
+_version = TASK_VERSION
+
+
 def _distractor(rng: random.Random, name: str) -> str:
-    return rng.choice(DISTRACTORS).format(a=rng.randint(6, 30), b=rng.randint(2, 9), name=name)
+    tpl, a, b = rng.choice(DISTRACTORS), rng.randint(6, 30), rng.randint(2, 9)
+    if _version >= 2 and "giờ sáng" in tpl:
+        a = 6 + a % 5
+    return tpl.format(a=a, b=b, name=name)
 
 
 # --------------------------------------------------------------------------- templates
@@ -164,7 +176,11 @@ def t_travel(rng: random.Random, level: int) -> dict:
     if level == 3:
         q_text += " " + _distractor(rng, name)
         back = rng.randint(1, d1 // 2)
-        q_text += f" Biết rằng {name} đã phải quay lại {back} km để lấy đồ bỏ quên (quãng quay lại và đi lại đều tính vào tổng)."
+        if _version >= 2:
+            q_text += (f" Trong lúc đi xe máy, {name} phát hiện quên đồ nên phải chạy ngược lại {back} km để lấy,"
+                       f" rồi chạy lại đúng {back} km đó để tiếp tục hành trình.")
+        else:
+            q_text += f" Biết rằng {name} đã phải quay lại {back} km để lấy đồ bỏ quên (quãng quay lại và đi lại đều tính vào tổng)."
         total += 2 * back
         steps.append(f"Quay lại rồi đi lại: +2 × {back}")
     q_text += f" Hỏi tổng quãng đường {name} đã đi là bao nhiêu km?"
@@ -208,9 +224,12 @@ TEMPLATES = {
 _NUM = re.compile(r"\d+")
 
 
-def make_task(seed: int, level: int | None = None, template: str | None = None) -> dict:
-    """Sinh task xác định theo seed. Nếu đáp án trùng một số có sẵn trong đề
+def make_task(seed: int, level: int | None = None, template: str | None = None,
+              version: int = TASK_VERSION) -> dict:
+    """Sinh task xác định theo (seed, level, version). Nếu đáp án trùng một số có sẵn trong đề
     (model có thể chép số từ đề mà vẫn PASS), sinh lại với sub-seed tiếp theo."""
+    global _version
+    _version = version
     for sub in range(50):
         rng = random.Random(seed * 1000 + sub)
         lvl = level or rng.choice([1, 2, 3])
@@ -218,6 +237,6 @@ def make_task(seed: int, level: int | None = None, template: str | None = None) 
         t = TEMPLATES[tname](rng, lvl)
         nums_in_q = {int(x) for x in _NUM.findall(t["question"])}
         if t["answer"] > 0 and t["answer"] not in nums_in_q:
-            t.update(id=f"s{seed:05d}", seed=seed, sub_seed=sub, level=lvl, template=tname)
+            t.update(id=f"s{seed:05d}", seed=seed, sub_seed=sub, level=lvl, template=tname, version=version)
             return t
     raise RuntimeError(f"seed {seed}: không sinh được task hợp lệ")

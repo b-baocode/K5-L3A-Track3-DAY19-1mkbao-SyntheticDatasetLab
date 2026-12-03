@@ -1,0 +1,20 @@
+40 call cần chạy (0 đã có)
+  20/40  ok=20 err=0
+3 call cần chạy (37 đã có)
+xong: ok=3 err=0 -> data\rollouts_v2_travel_L3.jsonl
+160 call cần chạy (0 đã có)
+  20/160  ok=20 err=0
+  40/160  ok=40 err=0
+  60/160  ok=60 err=0
+  80/160  ok=80 err=0
+  100/160  ok=100 err=0
+  120/160  ok=120 err=0
+  140/160  ok=140 err=0
+  160/160  ok=160 err=0
+xong: ok=160 err=0 -> data\rollouts_v2_L2.jsonl
+80 call cần chạy (0 đã có)
+  20/80  ok=20 err=0
+  40/80  ok=40 err=0
+  60/80  ok=60 err=0
+  80/80  ok=80 err=0
+xong: ok=80 err=0 -> data\rollouts_v2_L1.jsonl

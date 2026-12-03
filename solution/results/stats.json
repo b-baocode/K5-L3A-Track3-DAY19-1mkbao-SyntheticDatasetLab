@@ -1,60 +1,74 @@
 {
- "input": "data/rollouts.jsonl",
+ "input": [
+  "data/rollouts.jsonl",
+  "data/rollouts_v2_travel_L3.jsonl",
+  "data/rollouts_v2_L2.jsonl",
+  "data/rollouts_v2_L1.jsonl"
+ ],
  "models": [
   "qwen2.5:3b"
  ],
- "rollouts": 200,
- "api_ok": 200,
+ "rollouts": 480,
+ "api_ok": 480,
  "api_error": 0,
- "tasks": 50,
- "pass": 108,
- "pass_rate_over_rollouts": 0.54,
- "kept_after_dedupe": 108,
+ "tasks": 120,
+ "pass": 312,
+ "pass_rate_over_rollouts": 0.65,
+ "kept_after_dedupe": 312,
  "duplicates_removed": 0,
- "dpo_pairs": 32,
+ "dpo_pairs": 76,
  "ambiguous_tasks_excluded": 11,
  "ambiguous_rollouts_excluded": 44,
- "pass_rate_over_valid_rollouts": 0.6923,
- "tasks_mixed": 25,
- "tasks_all_pass": 13,
- "tasks_no_pass": 1,
+ "pass_rate_over_valid_rollouts": 0.7156,
+ "tasks_mixed": 60,
+ "tasks_all_pass": 46,
+ "tasks_no_pass": 3,
  "fail_reasons": {
+  "wrong_answer": 102,
   "task_ambiguous": 44,
-  "wrong_answer": 38,
-  "answer_not_integer": 5,
-  "multiple_answers": 3,
-  "no_answer_line": 2
+  "answer_not_integer": 13,
+  "multiple_answers": 4,
+  "no_answer_line": 3,
+  "answer_has_extra_text": 2
  },
  "by_level": {
+  "1": {
+   "pass": 73,
+   "n": 80
+  },
+  "2": {
+   "pass": 118,
+   "n": 160
+  },
   "3": {
-   "pass": 108,
-   "n": 200
+   "pass": 121,
+   "n": 196
   }
  },
  "by_template": {
   "age": {
-   "pass": 18,
-   "n": 24
+   "pass": 58,
+   "n": 68
   },
   "boxes": {
-   "pass": 13,
-   "n": 28
+   "pass": 35,
+   "n": 72
   },
   "saving": {
-   "pass": 41,
-   "n": 52
+   "pass": 91,
+   "n": 108
   },
   "shopping": {
-   "pass": 20,
-   "n": 28
+   "pass": 57,
+   "n": 76
   },
   "travel": {
-   "pass": 0,
-   "n": 44
+   "pass": 38,
+   "n": 68
   },
   "work": {
-   "pass": 16,
-   "n": 24
+   "pass": 33,
+   "n": 44
   }
  }
 }

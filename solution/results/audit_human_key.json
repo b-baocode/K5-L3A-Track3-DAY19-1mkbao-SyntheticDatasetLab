@@ -1,0 +1,242 @@
+[
+ {
+  "mau": 1,
+  "task_id": "s00111",
+  "sample": 2,
+  "answer": 24,
+  "verifier_pass": false,
+  "verifier_reason": "multiple_answers"
+ },
+ {
+  "mau": 2,
+  "task_id": "s00112",
+  "sample": 2,
+  "answer": 15,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=90,expected=15)"
+ },
+ {
+  "mau": 3,
+  "task_id": "s00117",
+  "sample": 3,
+  "answer": 24,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 4,
+  "task_id": "s00147",
+  "sample": 0,
+  "answer": 79,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=88,expected=79)"
+ },
+ {
+  "mau": 5,
+  "task_id": "s00149",
+  "sample": 3,
+  "answer": 14,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 6,
+  "task_id": "s00126",
+  "sample": 3,
+  "answer": 7,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 7,
+  "task_id": "s00129",
+  "sample": 0,
+  "answer": 8,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 8,
+  "task_id": "s00104",
+  "sample": 2,
+  "answer": 16,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 9,
+  "task_id": "s00105",
+  "sample": 0,
+  "answer": 1,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 10,
+  "task_id": "s00132",
+  "sample": 3,
+  "answer": 28,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 11,
+  "task_id": "s00148",
+  "sample": 3,
+  "answer": 4,
+  "verifier_pass": false,
+  "verifier_reason": "answer_not_integer"
+ },
+ {
+  "mau": 12,
+  "task_id": "s00106",
+  "sample": 1,
+  "answer": 7,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=16,expected=7)"
+ },
+ {
+  "mau": 13,
+  "task_id": "s00109",
+  "sample": 0,
+  "answer": 23,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=7,expected=23)"
+ },
+ {
+  "mau": 14,
+  "task_id": "s00122",
+  "sample": 3,
+  "answer": 10,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=8,expected=10)"
+ },
+ {
+  "mau": 15,
+  "task_id": "s00130",
+  "sample": 2,
+  "answer": 122,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 16,
+  "task_id": "s00106",
+  "sample": 0,
+  "answer": 7,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=13,expected=7)"
+ },
+ {
+  "mau": 17,
+  "task_id": "s00129",
+  "sample": 1,
+  "answer": 8,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 18,
+  "task_id": "s00141",
+  "sample": 1,
+  "answer": 32,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=33,expected=32)"
+ },
+ {
+  "mau": 19,
+  "task_id": "s00143",
+  "sample": 0,
+  "answer": 1,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=0,expected=1)"
+ },
+ {
+  "mau": 20,
+  "task_id": "s00123",
+  "sample": 2,
+  "answer": 2,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 21,
+  "task_id": "s00126",
+  "sample": 2,
+  "answer": 7,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 22,
+  "task_id": "s00100",
+  "sample": 1,
+  "answer": 8,
+  "verifier_pass": false,
+  "verifier_reason": "no_answer_line"
+ },
+ {
+  "mau": 23,
+  "task_id": "s00131",
+  "sample": 0,
+  "answer": 29,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=12,expected=29)"
+ },
+ {
+  "mau": 24,
+  "task_id": "s00106",
+  "sample": 2,
+  "answer": 7,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=4,expected=7)"
+ },
+ {
+  "mau": 25,
+  "task_id": "s00149",
+  "sample": 2,
+  "answer": 14,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=10,expected=14)"
+ },
+ {
+  "mau": 26,
+  "task_id": "s00147",
+  "sample": 2,
+  "answer": 79,
+  "verifier_pass": false,
+  "verifier_reason": "wrong_answer(got=88,expected=79)"
+ },
+ {
+  "mau": 27,
+  "task_id": "s00141",
+  "sample": 2,
+  "answer": 32,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 28,
+  "task_id": "s00131",
+  "sample": 3,
+  "answer": 29,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 29,
+  "task_id": "s00129",
+  "sample": 3,
+  "answer": 8,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ },
+ {
+  "mau": 30,
+  "task_id": "s00112",
+  "sample": 0,
+  "answer": 15,
+  "verifier_pass": true,
+  "verifier_reason": "ok"
+ }
+]

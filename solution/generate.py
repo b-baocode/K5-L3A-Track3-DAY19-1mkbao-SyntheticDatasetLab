@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--out", default="data/rollouts.jsonl")
     ap.add_argument("--num-gpu", type=int, default=0, help="ollama: số layer đưa lên GPU (0 = CPU)")
     ap.add_argument("--level", type=int, default=None, choices=[1, 2, 3], help="ép mức khó (mặc định: theo seed)")
+    ap.add_argument("--template", default=None, help="ép một dạng bài (mặc định: theo seed)")
     args = ap.parse_args()
 
     url, key_env = BACKENDS[args.backend]
@@ -64,8 +65,10 @@ def main():
     n_ok = n_err = 0
     with out.open("a", encoding="utf-8") as f:
         for i, (seed, j) in enumerate(todo):
-            prompt = env.reset(seed, level=args.level)
-            rec = dict(task_id=env.task["id"], seed=seed, level_arg=args.level, sample=j, model=args.model, backend=args.backend,
+            prompt = env.reset(seed, level=args.level, template=args.template)
+            rec = dict(task_id=env.task["id"], seed=seed, level_arg=args.level, template_arg=args.template,
+                       task_version=env.task["version"],
+                       sample=j, model=args.model, backend=args.backend,
                        temperature=args.temperature, max_tokens=args.max_tokens, prompt_version=PROMPT_VERSION,
                        prompt=prompt, time=datetime.now(timezone.utc).isoformat(timespec="seconds"))
             for attempt in range(6):

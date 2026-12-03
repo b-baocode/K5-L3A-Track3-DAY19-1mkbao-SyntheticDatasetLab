@@ -24,7 +24,8 @@ from env.verifier import verify
 # (template, level) bị đánh dấu là task hỏng sau khi đọc output, KHÔNG đưa vào dataset.
 # travel level 3: câu "quay lại X km ... (quãng quay lại và đi lại đều tính vào tổng)" mơ hồ;
 # trong run chính, 28/44 lượt ra đúng bằng (đáp án - X), tức model hiểu là chỉ cộng X một lần.
-AMBIGUOUS = {("travel", 3)}
+# Đã sửa ở task v2 (env/tasks.py), nên chỉ loại bản v1.
+AMBIGUOUS = {("travel", 3, 1)}
 
 
 def norm(s: str) -> str:
@@ -33,16 +34,19 @@ def norm(s: str) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--in", dest="inp", default="data/rollouts.jsonl")
+    ap.add_argument("--in", dest="inp", nargs="+", default=["data/rollouts.jsonl"], help="một hoặc nhiều file")
     args = ap.parse_args()
 
-    rows = [json.loads(l) for l in Path(args.inp).read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = [json.loads(l) for f in args.inp for l in Path(f).read_text(encoding="utf-8").splitlines() if l.strip()]
     tasks: dict[str, dict] = {}
     graded = []
     for r in rows:
-        t = tasks.setdefault(r["task_id"], make_task(r["seed"], level=r.get("level_arg")))
+        # record cũ (trước khi có task v2) không có cột task_version -> v1
+        key = (r["task_id"], r.get("level_arg"), r.get("template_arg"), r.get("task_version", 1))
+        t = tasks.setdefault(key, make_task(r["seed"], level=r.get("level_arg"), template=r.get("template_arg"),
+                                            version=r.get("task_version", 1)))
         assert r["prompt"].endswith(t["question"]), f"{r['task_id']}: prompt không khớp task dựng lại"
-        if (t["template"], t["level"]) in AMBIGUOUS:
+        if (t["template"], t["level"], t["version"]) in AMBIGUOUS:
             ok, why = False, "task_ambiguous"       # loại cả task, bất kể model trả lời gì
         elif r["status"] != "ok":
             ok, why = False, "api_error"            # lỗi / timeout không bao giờ là PASS
@@ -50,7 +54,9 @@ def main():
             ok, why = verify(r["output"], t)
             if ok and r.get("finish_reason") == "length":
                 ok, why = False, "truncated"        # bị cắt giữa chừng
-        graded.append({**r, "pass": ok, "reason": why, "answer": t["answer"], "level": t["level"],
+        # id duy nhất khi gộp nhiều run: v1 giữ id cũ, v2 thêm phiên bản/level/dạng
+        uid = r["task_id"] if t["version"] == 1 else f"{r['task_id']}-v{t['version']}-L{t['level']}-{t['template']}"
+        graded.append({**r, "task_id": uid, "pass": ok, "reason": why, "answer": t["answer"], "level": t["level"],
                        "template": t["template"]})
 
     # dedupe: cùng task + output giống hệt sau chuẩn hoá -> chỉ giữ bản đầu
@@ -108,6 +114,8 @@ def main():
     lvl = defaultdict(lambda: [0, 0])
     tpl = defaultdict(lambda: [0, 0])
     for g in graded:
+        if g["reason"] == "task_ambiguous":
+            continue  # bảng theo level / dạng bài chỉ tính lượt hợp lệ
         lvl[g["level"]][0] += g["pass"]; lvl[g["level"]][1] += 1
         tpl[g["template"]][0] += g["pass"]; tpl[g["template"]][1] += 1
     stats = {
@@ -125,7 +133,7 @@ def main():
     }
     Path("results").mkdir(exist_ok=True)
     Path("results/stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
-    md = [f"# Số liệu dataset (`{args.inp}`)", "",
+    md = [f"# Số liệu dataset (`{' + '.join(args.inp)}`)", "",
           f"- Model: {', '.join(stats['models'])}",
           f"- Rollouts: {stats['rollouts']} trên {stats['tasks']} task "
           f"(API ok {n_ok}, lỗi {stats['api_error']})",
